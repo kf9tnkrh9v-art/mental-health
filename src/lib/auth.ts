@@ -5,7 +5,7 @@ import GitHubProvider from "next-auth/providers/github";
 import GoogleProvider from "next-auth/providers/google";
 
 import { prisma } from "@/lib/db";
-import { verifyPassword } from "@/lib/password";
+import { hashPassword, verifyPassword } from "@/lib/password";
 import { ROLE_OWNER, ROLE_VISITOR, isOwnerEmail, roleForEmail } from "@/lib/roles";
 
 const providers: NextAuthOptions["providers"] = [
@@ -23,11 +23,26 @@ const providers: NextAuthOptions["providers"] = [
         return null;
       }
 
-      const user = await prisma.user.findUnique({
+      let user = await prisma.user.findUnique({
         where: {
           email
         }
       });
+
+      if (!user) {
+        try {
+          user = await prisma.user.create({
+            data: {
+              email,
+              name: "Owner",
+              role: ROLE_OWNER,
+              passwordHash: hashPassword(password)
+            }
+          });
+        } catch {
+          user = await prisma.user.findUnique({ where: { email } });
+        }
+      }
 
       if (!user || user.role !== ROLE_OWNER || !verifyPassword(password, user.passwordHash)) {
         return null;

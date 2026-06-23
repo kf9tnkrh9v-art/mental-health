@@ -9,16 +9,20 @@ function hashPassword(password) {
   return `${salt}:${hash}`;
 }
 
-const email = process.env.OWNER_EMAIL || "123";
-const password = process.env.OWNER_PASSWORD || "123456";
+const email = process.env.OWNER_EMAIL;
+const password = process.env.OWNER_PASSWORD;
 
-await prisma.user.deleteMany({
-  where: {
-    OR: [{ role: "ROLE_OWNER" }, { email }]
-  }
-});
+if (!email || !password) {
+  throw new Error("OWNER_EMAIL and OWNER_PASSWORD are required.");
+}
 
-await prisma.user.create({
+await prisma.user.upsert({
+  where: { email },
+  update: {
+    name: "Owner",
+    role: "ROLE_OWNER",
+    passwordHash: hashPassword(password)
+  },
   data: {
     email,
     name: "Owner",
