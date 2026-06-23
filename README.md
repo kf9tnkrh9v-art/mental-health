@@ -196,7 +196,7 @@ OWNER_EMAILS
 npx prisma db push
 ```
 
-7. 自定义域名后，把 `NEXT_PUBLIC_SITE_URL` 和 `NEXTAUTH_URL` 改成正式域名。
+7. 部署到 Vercel 后，把 `NEXT_PUBLIC_SITE_URL` 和 `NEXTAUTH_URL` 设为 Vercel 的正式访问地址；绑定自定义域名后，再改为自定义域名并重新部署。
 
 ## Cloudflare 支持
 

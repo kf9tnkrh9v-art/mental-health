@@ -1,14 +1,14 @@
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 
+import { getSiteUrl } from "@/lib/site-url";
+
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
 export function absoluteUrl(path = "") {
-  const baseUrl =
-    process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
-    "https://psychology-journey.vercel.app";
+  const baseUrl = getSiteUrl();
   return `${baseUrl}${path.startsWith("/") ? path : `/${path}`}`;
 }
 

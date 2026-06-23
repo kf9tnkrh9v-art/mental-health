@@ -1,8 +1,10 @@
+import { getSiteUrl } from "@/lib/site-url";
+
 export const siteConfig = {
   name: "Psychology Journey",
   zhName: "从零学心理学",
   description: "用科学的方法理解自己与他人。记录系统学习心理学的过程，分享科学心理学知识与教学资源。",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://psychology-journey.vercel.app",
+  url: getSiteUrl(),
   author: "Psychology Journey",
   email: process.env.CONTACT_EMAIL || "",
   ogImage: "/og/default.svg",
